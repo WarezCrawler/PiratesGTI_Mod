@@ -1,0 +1,9 @@
+# C# build output
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# Local Claude Code settings
+.claude/settings.local.json

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTI Pirates! Trainer guide</title>
+<style>
+  :root { --bg: #f7f4ec; --card: #fffdf8; --text: #2a2620; --muted: #6b6355; --line: #ddd5c3; --accent: #7a3b12; --warn: #fbeccb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1b1916; --card: #25221d; --text: #ebe5d8; --muted: #a89f8d; --line: #3f3a31; --accent: #e3a26f; --warn: #43351a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1, h2 { font-family: Georgia, serif; line-height: 1.25; }
+  h1 { margin: 0 0 4px; font-size: 2.1rem; }
+  h2 { margin: 44px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--line); color: var(--accent); }
+  h3 { margin: 26px 0 8px; }
+  a { color: var(--accent); }
+  .lead { color: var(--muted); margin-top: 0; }
+  nav { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 18px; margin: 24px 0; }
+  nav a { display: inline-block; margin-right: 18px; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); }
+  th, td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  th { font-size: .85rem; color: var(--muted); }
+  td:first-child { font-weight: 600; }
+  kbd { white-space: nowrap; padding: 1px 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; background: var(--bg); font: .85em Consolas, monospace; }
+  .warn { background: var(--warn); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 4px; margin: 18px 0; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>GTI Pirates! Trainer</h1>
+<p class="lead">Guide for Sid Meier's Pirates!, Steam version 1.0.2.0, by Guybrush Threepwood Industries</p>
+
+<p>The trainer changes your career while you play: gold, crew, ranks, ships, battles and more. It works on the running game only and does not change any game files.</p>
+
+<nav>
+  <a href="#start">Start</a>
+  <a href="#character">Character</a>
+  <a href="#sailing">Sailing and battles</a>
+  <a href="#world">World</a>
+  <a href="#hotkeys">Hotkeys</a>
+  <a href="#problems">Problems</a>
+</nav>
+
+<h2 id="start">Start</h2>
+<div class="warn"><strong>Save your career in a separate slot first.</strong> Most changes become permanent when you save the game after them.</div>
+<ol>
+  <li>Start the game.</li>
+  <li>Load a career or begin a new one.</li>
+  <li>Start <code>GTI_PiratesTrainer.exe</code>. The bottom line of the window shows "Connected".</li>
+  <li>Change a value in the trainer.</li>
+  <li>Go back to the game to see the result.</li>
+</ol>
+<p>The game pauses while you are in the trainer window. During a battle, use the hotkeys, because they work while you are in the game.</p>
+
+<h2 id="character">Character tab</h2>
+
+<h3>Supplies</h3>
+<p>The number next to each name is the amount you have now. The input field is a change to that amount, not a new total.</p>
+<ul>
+  <li><strong>Add:</strong> type 500 and click Add to get 500 more. Type -300 to remove 300. The amount never goes below 0.</li>
+  <li><strong>Lock:</strong> keeps the amount at the current value. Add also works while the amount is locked.</li>
+  <li><strong>Arrows:</strong> one click changes the input by 1. Hold <kbd>Shift</kbd> for 10, <kbd>Ctrl</kbd> for 100, or <kbd>Shift</kbd>+<kbd>Ctrl</kbd> for 1000.</li>
+</ul>
+<p>All locks switch off when you close the game, so that an amount does not move to another career.</p>
+
+<h3>Character, specialists and items</h3>
+<div class="scroll"><table>
+  <tr><th>Function</th><th>What it does</th></tr>
+  <tr><td>Immortal, stay 18</td><td>Keeps your age at 18 while the box is checked. When you clear the box, your real age returns.</td></tr>
+  <tr><td>Rank per nation</td><td>Sets your rank, from no rank to Duke. "Duke of all nations" sets all four.</td></tr>
+  <tr><td>Wanted</td><td>Shows if a nation has a price on your head. Clear the box to remove the price. Check it to set a price of 5,000 gold.</td></tr>
+  <tr><td>Difficulty</td><td>Changes the difficulty. The game can apply it at the next activity.</td></tr>
+  <tr><td>Speciality</td><td>Changes the skill you chose at the start of the career.</td></tr>
+  <tr><td>Specialists</td><td>A tick means that the specialist is on board. Click a box to add or remove the specialist.</td></tr>
+  <tr><td>Special items</td><td>A tick is the upgraded item, a dash is the normal item, and an empty box is no item.</td></tr>
+</table></div>
+
+<h2 id="sailing">Sailing and battles tab</h2>
+
+<h3>Flagship and fleet</h3>
+<div class="scroll"><table>
+  <tr><th>Function</th><th>What it does</th></tr>
+  <tr><td>Flagship type</td><td>Changes your flagship to one of the 27 ship types.</td></tr>
+  <tr><td>Repair flagship</td><td>Removes all damage to hull and sails once.</td></tr>
+  <tr><td>Keep repaired</td><td>Removes damage continuously, on the map and in a ship battle.</td></tr>
+  <tr><td>All upgrades</td><td>Gives all eight upgrades to every ship in your fleet.</td></tr>
+  <tr><td>Happy crew</td><td>Stops the effect of a long voyage on the mood of the crew. The crew still wants gold: a large crew with little gold stays unhappy.</td></tr>
+  <tr><td>Sink flagship</td><td>Sinks your current flagship. The trainer asks you to confirm.</td></tr>
+</table></div>
+
+<h3>Sailing map</h3>
+<div class="scroll"><table>
+  <tr><th>Function</th><th>What it does</th></tr>
+  <tr><td>Cruise fast / slow</td><td>Holds a speed of about 40 or 20 knots. Only one of them can be on.</td></tr>
+  <tr><td>Speed boost</td><td>Adds about 20 knots once. The ship slows down again by itself.</td></tr>
+  <tr><td>Brake</td><td>Stops the ship and switches cruise off.</td></tr>
+  <tr><td>Teleport</td><td>Moves you to the open sea near the selected town. Use it only on the sailing map. For Panama you arrive near Puerto Bello, and for Gran Granada you arrive on the Caribbean coast.</td></tr>
+</table></div>
+
+<h3>Ship battle</h3>
+<div class="scroll"><table>
+  <tr><th>Function</th><th>What it does</th></tr>
+  <tr><td>No reloading</td><td>Your cannons are always ready.</td></tr>
+  <tr><td>Training mode</td><td>Enemy ships take no damage to hull and sails, so you can practice. They can still lose crew and cannons. Use "Keep repaired" to protect your own ship too.</td></tr>
+  <tr><td>Enemy surrenders</td><td>Destroys the sails of the enemy, and the enemy then surrenders.</td></tr>
+  <tr><td>Enemy sinks</td><td>Destroys the hull of the enemy ship.</td></tr>
+  <tr><td>Boosts</td><td>Add about 20, 50 or 150 knots once.</td></tr>
+  <tr><td>Brake</td><td>Slows your ship to about 1 knot.</td></tr>
+</table></div>
+<p>If you fight two ships, "Training mode", "Enemy surrenders" and "Enemy sinks" work on both.</p>
+
+<h3>Duels, dancing and land battles</h3>
+<div class="scroll"><table>
+  <tr><th>Function</th><th>What it does</th></tr>
+  <tr><td>Win duel</td><td>Wins the current sword fight: on a ship, in a tavern, or against a fiancé.</td></tr>
+  <tr><td>Perfect dance</td><td>Every dance step counts as correct while the box is checked.</td></tr>
+  <tr><td>Unlimited moves</td><td>Your selected unit does not run out of moves. An attack still ends its turn.</td></tr>
+  <tr><td>Win land battle</td><td>The enemy army gives up.</td></tr>
+</table></div>
+
+<h2 id="world">World tab</h2>
+<div class="scroll"><table>
+  <tr><th>Function</th><th>What it does</th></tr>
+  <tr><td>War and peace</td><td>Sets the relation between two nations: peace treaty, neutral or war.</td></tr>
+  <tr><td>Rich shops</td><td>Merchants buy everything you sell, also when they have no gold left.</td></tr>
+  <tr><td>Find all lost relatives</td><td>Completes the lost relatives quest.</td></tr>
+  <tr><td>Find all lost cities</td><td>Completes the lost cities quest.</td></tr>
+  <tr><td>Become the no. 1 pirate</td><td>Raises your total plunder to 1,000,000 gold for the top 10. It does not add gold to your ship. The list can change later, when the game sorts it again.</td></tr>
+</table></div>
+
+<h2 id="hotkeys">Hotkeys</h2>
+<p>The hotkeys only work while the game window is active. The trainer plays a sound for each hotkey.</p>
+<div class="scroll"><table>
+  <tr><th>Where</th><th>Hotkey</th><th>Function</th></tr>
+  <tr><td>Character</td><td><kbd>Ctrl+L</kbd></td><td>Immortal on or off</td></tr>
+  <tr><td></td><td><kbd>Ctrl+1</kbd> to <kbd>Ctrl+5</kbd></td><td>Difficulty: Apprentice, Journeyman, Adventurer, Rogue, Swashbuckler</td></tr>
+  <tr><td></td><td><kbd>Ctrl+6</kbd> to <kbd>Ctrl+0</kbd></td><td>Speciality: fencing, gunnery, navigation, medicine, wit and charm</td></tr>
+  <tr><td>Sailing map</td><td><kbd>Ctrl+N</kbd></td><td>Cruise fast on or off</td></tr>
+  <tr><td></td><td><kbd>Ctrl+J</kbd></td><td>Cruise slow on or off</td></tr>
+  <tr><td></td><td><kbd>Ctrl+M</kbd></td><td>Speed boost</td></tr>
+  <tr><td></td><td><kbd>Ctrl+B</kbd></td><td>Brake</td></tr>
+  <tr><td></td><td><kbd>Ctrl+.</kbd></td><td>Teleport to the town selected in the trainer</td></tr>
+  <tr><td>Ship battle</td><td><kbd>Ctrl+R</kbd></td><td>No reloading on or off</td></tr>
+  <tr><td></td><td><kbd>Ctrl+W</kbd></td><td>Enemy surrenders</td></tr>
+  <tr><td></td><td><kbd>Ctrl+Q</kbd></td><td>Enemy sinks</td></tr>
+  <tr><td></td><td><kbd>Ctrl+Z</kbd> <kbd>Ctrl+X</kbd> <kbd>Ctrl+C</kbd></td><td>Small, medium and large boost</td></tr>
+  <tr><td></td><td><kbd>Ctrl+V</kbd></td><td>Brake</td></tr>
+  <tr><td>Other fights</td><td><kbd>Ctrl+T</kbd></td><td>Win duel</td></tr>
+  <tr><td></td><td><kbd>Ctrl+D</kbd></td><td>Perfect dance on or off</td></tr>
+  <tr><td></td><td><kbd>Ctrl+I</kbd></td><td>Win land battle</td></tr>
+</table></div>
+
+<h2 id="problems">Problems</h2>
+<div class="scroll"><table>
+  <tr><th>What you see</th><th>What to do</th></tr>
+  <tr><td>"Game not running"</td><td>Start the game. The trainer connects by itself.</td></tr>
+  <tr><td>"Game is still starting, or is not version 1.0.2.0"</td><td>Wait until the main menu shows. If the message stays, your game is a different version, and the trainer does not support it.</td></tr>
+  <tr><td>"No access to the game"</td><td>The game runs as administrator. Run the trainer as administrator too.</td></tr>
+  <tr><td>A hotkey does nothing</td><td>Click in the game window first. If it still does nothing, another program can already use the same hotkey. Use the button in the trainer.</td></tr>
+  <tr><td>The trainer file is gone</td><td>Antivirus software can remove trainers. Build it again with the steps in <a href="TECHNICAL.md">TECHNICAL.md</a>.</td></tr>
+</table></div>
+
+</main>
+</body>
+</html>

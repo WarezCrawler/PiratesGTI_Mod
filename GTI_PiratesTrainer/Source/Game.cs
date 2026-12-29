@@ -21,8 +21,8 @@ public sealed class Game : IDisposable
     public const int Cannons = 0x869ACC;
     public const int Wealth = 0x869B14;
 
-    // Shown as this value + 18. The game recalculates it from the elapsed time.
-    public const int YearsAtSea = 0x85A140;
+    // Used for the age (this value + 18) and for the calendar year, so do not write it.
+    const int YearsAtSea = 0x85A140;
 
     public const int Difficulty = 0x85A158; // 0 = Apprentice to 4 = Swashbuckler
     public const int Speciality = 0x8CA92C; // 0-4: Fencing, Gunnery, Navigation, Medicine, Wit and Charm
@@ -105,6 +105,17 @@ public sealed class Game : IDisposable
         new(0x4DE0D2, new byte[] { 0x29, 0x55, 0x10 }, new byte[] { 0x90, 0x90, 0x90 })
     };
 
+    // Unused bytes between two functions. SetAge puts code here that returns YearsAtSea plus an offset.
+    const int AgeCode = 0x404893;
+
+    // The places that use YearsAtSea as the age call AgeCode instead. The calendar is not changed.
+    public static readonly CodePatch[] OwnAge =
+    {
+        new(0x4048A7, new byte[] { 0xA1, 0x40, 0xA1, 0x85, 0 }, new byte[] { 0xE8, 0xE7, 0xFF, 0xFF, 0xFF }), // health
+        new(0x443D9B, new byte[] { 0xA1, 0x40, 0xA1, 0x85, 0 }, new byte[] { 0xE8, 0xF3, 0x0A, 0xFC, 0xFF }), // status
+        new(0x456DD8, new byte[] { 0xA1, 0x40, 0xA1, 0x85, 0 }, new byte[] { 0xE8, 0xB6, 0xDA, 0xFA, 0xFF })  // retirement
+    };
+
     // This instruction operand holds the address of Cannons in the supported version.
     const int VersionCheck = 0x461CE8;
 
@@ -173,6 +184,19 @@ public sealed class Game : IDisposable
     public bool Write(int address, short value) => WriteBytes(address, BitConverter.GetBytes(value));
 
     public bool Write(int address, byte value) => WriteBytes(address, new[] { value });
+
+    /// <summary>Sets the age without a change to the calendar. You grow older from there.</summary>
+    public void SetAge(int age)
+    {
+        if (!TryRead(YearsAtSea, out int years))
+            return;
+        // mov eax, [YearsAtSea]; add eax, offset; ret
+        byte[] code = [0xA1, .. BitConverter.GetBytes(YearsAtSea), 0x05, .. BitConverter.GetBytes(age - 18 - years), 0xC3];
+        if (!HasBytes(AgeCode, code) && !WriteBytes(AgeCode, code))
+            return;
+        if (!IsPatched(OwnAge))
+            SetPatched(OwnAge, true);
+    }
 
     // ---- Fleet and map ----
 

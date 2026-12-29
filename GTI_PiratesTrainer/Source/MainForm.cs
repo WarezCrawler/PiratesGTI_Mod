@@ -112,12 +112,14 @@ sealed class MainForm : Form
     TableLayoutPanel CreateCharacterPanel()
     {
         var panel = new TableLayoutPanel { AutoSize = true, ColumnCount = 3 };
-        var age = new NumericUpDown { Minimum = 18, Maximum = 60, Width = 50 };
+        var ageInput = new NumericUpDown { Minimum = 18, Maximum = 60, Width = 50 };
         // Use the event, because reading Value on each timer tick would correct a number while you type it.
-        int yearsAtSea = 0;
-        age.ValueChanged += (_, _) => yearsAtSea = (int)age.Value - 18;
-        AddWide(panel, Hold("Immortal, stay at age (Ctrl+L)", Keys.L, g => g.Write(Game.YearsAtSea, yearsAtSea)), 2);
-        panel.Controls.Add(age);
+        int age = 18;
+        ageInput.ValueChanged += (_, _) => age = (int)ageInput.Value;
+        panel.Controls.Add(RowLabel("Age"));
+        panel.Controls.Add(ageInput);
+        panel.Controls.Add(Button("Set age", g => g.SetAge(age)));
+        AddWide(panel, Hold("Immortal, stay at this age (Ctrl+L)", Keys.L, g => g.SetAge(age)));
 
         for (int i = 0; i < Nations.Length; i++)
         {
@@ -479,6 +481,7 @@ sealed class MainForm : Form
     protected override void OnFormClosed(FormClosedEventArgs e)
     {
         timer.Stop();
+        game?.SetPatched(Game.OwnAge, false);
         game?.SetPatched(Game.PerfectDance, false);
         game?.SetPatched(Game.RichShops, false);
         base.OnFormClosed(e);

@@ -65,7 +65,9 @@ The hotkeys use `RegisterHotKey`. They are only registered while the game has th
 | `0x869ABC` to `0x869AC8` | 4 × int | Luxuries, goods, spice, sugar |
 | `0x869ACC` | int | Cannons |
 | `0x869B14` | int | Personal wealth |
-| `0x85A140` | int | Years since the start of the career. The game shows this value + 18 as the age. |
+| `0x85A150` | int | Time since the start of the career, 6,000 per month. Ships, missions and towns also use it. |
+| `0x7253B4` | int | Calendar year in which the career started |
+| `0x85A140` | int | Years since the start of the career, calculated from the time. The age is this value + 18, and the calendar year is this value + the start year. |
 | `0x85A158` | int | Difficulty, 0 (Apprentice) to 4 (Swashbuckler) |
 | `0x8CA92C` | int | Speciality: 0 fencing, 1 gunnery, 2 navigation, 3 medicine, 4 wit and charm |
 | `0x869A88` | 4 × short | Rank per nation: 0 none, 1 Letter of Marque, 2 to 9 Captain to Duke. Do not write a value above 9: the list of rank names ends there. |
@@ -79,7 +81,7 @@ The hotkeys use `RegisterHotKey`. They are only registered while the game has th
 
 The order of nations is Spain, England, France, Holland. The order of specialists, items, ranks, ship types and upgrades comes from `text.ini` in `Assets\Pak1.FPK`.
 
-The game recalculates the age from the elapsed time. For that reason, "Immortal" must write the selected age - 18 repeatedly.
+The trainer does not write these three values, because they control the calendar. "Set age" changes only the code that uses the age, see [Code patches](#code-patches). "Immortal" sets the age repeatedly, so that you do not grow older.
 
 The mood of the crew is calculated in `0x404810`. With `x = months + difficulty - 4`, the game divides the gold per crew member by `x² / 4`. The mood is best when `x` is 0, so the trainer writes `4 - difficulty`. Gold still matters: a crew with too little gold per person stays unhappy.
 
@@ -134,15 +136,20 @@ Teleport searches outward from the town for a tile that has only open sea around
 
 ## Code patches
 
-Two functions change code, because their data is on the stack or the heap and has no fixed address. The trainer checks the bytes before it writes, and restores them when you close it. If the trainer crashes, the patches stay until the game is restarted. The window shows the actual state, so you can also switch them off after a new start of the trainer.
+These functions change code. For "Perfect dance" and "Rich shops", the data is on the stack or the heap and has no fixed address. For the age, the game uses the same value for the calendar. The trainer checks the bytes before it writes, and restores them when you close it. If the trainer crashes, the patches stay until the game is restarted. The window shows the actual state, so you can also switch them off after a new start of the trainer.
 
 | Function | Address | Original | Patched | Effect |
 |---|---|---|---|---|
+| Set age, Immortal | `0x4048A7` | `A1 40 A1 85 00` | `E8 E7 FF FF FF` | Health uses the set age |
+| Set age, Immortal | `0x443D9B` | `A1 40 A1 85 00` | `E8 F3 0A FC FF` | Status text shows the set age |
+| Set age, Immortal | `0x456DD8` | `A1 40 A1 85 00` | `E8 B6 DA FA FF` | Retirement text shows the set age |
 | Perfect dance | `0x41754C` | `0F 84 90 00 00 00` | `E9 91 00 00 00 90` | Every step counts as correct |
 | Rich shops | `0x4DFF8C` | `7C 60` | `90 90` | Sell one: no check of the merchant's gold |
 | Rich shops | `0x4DFFE1` | `29 55 10` | `90 90 90` | Sell one: the merchant loses no gold |
 | Rich shops | `0x4DE0AB` | `7C 30` | `90 90` | Sell all: no check of the merchant's gold |
 | Rich shops | `0x4DE0D2` | `29 55 10` | `90 90 90` | Sell all: the merchant loses no gold |
+
+The three age patches call a function of 11 bytes that the trainer writes to `0x404893`, in unused bytes between two functions. It returns the years at `0x85A140` plus an offset, so you still grow older. This function stays in memory when you close the trainer, but nothing calls it then.
 
 ## How to find a new address
 

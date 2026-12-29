@@ -176,4 +176,4 @@ In version 1.0.0.0, the addresses in the player block and the ship table are `0x
 
 ## Test status
 
-The memory change of each function was checked against the running game, except "Sink flagship". On 2026-12-28, the user confirmed these functions in the game: supplies, repair, special items, ranks, specialists, sailing map, teleport and ship battle. The other functions still need a test in the game.
+The memory change of each function was checked against the running game, except "Sink flagship". On 2026-12-28, the user confirmed these functions in the game: supplies, repair, special items, ranks, specialists, sailing map, teleport and ship battle. On 2026-12-30, the user confirmed "Set age" on the status screen. The other functions still need a test in the game.

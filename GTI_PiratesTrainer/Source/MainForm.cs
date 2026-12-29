@@ -1,5 +1,6 @@
 using System.Media;
 using System.Runtime.InteropServices;
+using System.Text.Json;
 
 sealed class MainForm : Form
 {
@@ -54,7 +55,7 @@ sealed class MainForm : Form
     readonly List<Action<Game>> refreshers = []; // show the game values in the window
     readonly List<(CheckBox Box, Action<Game> Hold)> holds = []; // repeated while the box is checked
     readonly List<(Keys Key, Action Action)> hotkeys = []; // all with Ctrl
-    readonly Label status = new() { Dock = DockStyle.Bottom, Height = 24, Padding = new Padding(10, 0, 0, 6) };
+    readonly Label status = new() { Padding = new Padding(4, 0, 0, 0) };
     readonly System.Windows.Forms.Timer timer = new() { Interval = 100 };
     bool hotkeysActive;
     Game? game;
@@ -85,11 +86,31 @@ sealed class MainForm : Form
         var sizes = tabs.TabPages.Cast<TabPage>().Select(page => page.Controls[0].PreferredSize).ToList();
         tabs.ClientSize = new Size(sizes.Max(size => size.Width) + 12, sizes.Max(size => size.Height) + 34);
         Controls.Add(tabs);
+        status.SetBounds(tabs.Left, tabs.Bottom + 4, tabs.Width, 22);
         Controls.Add(status);
 
         timer.Tick += (_, _) => UpdateGame();
         timer.Start();
         UpdateGame();
+    }
+
+    protected override async void OnLoad(EventArgs e)
+    {
+        base.OnLoad(e);
+        try
+        {
+            using var client = new HttpClient();
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("GTI_PiratesTrainer"); // GitHub refuses requests without one
+            using var release = JsonDocument.Parse(
+                await client.GetStringAsync("https://api.github.com/repos/WarezCrawler/PiratesGTI_Mod/releases/latest"));
+            string tag = release.RootElement.GetProperty("tag_name").GetString()!;
+            if (Version.Parse(tag.TrimStart('v')) > typeof(MainForm).Assembly.GetName().Version)
+                status.Controls.Add(new Label { Text = $"Update available: {tag}", AutoSize = true, Dock = DockStyle.Right });
+        }
+        catch (Exception)
+        {
+            // The trainer also works without internet, so do not show an error.
+        }
     }
 
     // ---- Pages ----

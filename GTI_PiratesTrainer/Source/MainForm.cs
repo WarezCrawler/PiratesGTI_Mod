@@ -112,7 +112,12 @@ sealed class MainForm : Form
     TableLayoutPanel CreateCharacterPanel()
     {
         var panel = new TableLayoutPanel { AutoSize = true, ColumnCount = 3 };
-        AddWide(panel, Hold("Immortal, stay 18 (Ctrl+L)", Keys.L, g => g.Write(Game.YearsAtSea, 0)));
+        var age = new NumericUpDown { Minimum = 18, Maximum = 60, Width = 50 };
+        // Use the event, because reading Value on each timer tick would correct a number while you type it.
+        int yearsAtSea = 0;
+        age.ValueChanged += (_, _) => yearsAtSea = (int)age.Value - 18;
+        AddWide(panel, Hold("Immortal, stay at age (Ctrl+L)", Keys.L, g => g.Write(Game.YearsAtSea, yearsAtSea)), 2);
+        panel.Controls.Add(age);
 
         for (int i = 0; i < Nations.Length; i++)
         {

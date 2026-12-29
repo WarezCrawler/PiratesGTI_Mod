@@ -79,7 +79,7 @@ The hotkeys use `RegisterHotKey`. They are only registered while the game has th
 
 The order of nations is Spain, England, France, Holland. The order of specialists, items, ranks, ship types and upgrades comes from `text.ini` in `Assets\Pak1.FPK`.
 
-The game recalculates the age from the elapsed time. For that reason, "Immortal" must write 0 repeatedly.
+The game recalculates the age from the elapsed time. For that reason, "Immortal" must write the selected age - 18 repeatedly.
 
 The mood of the crew is calculated in `0x404810`. With `x = months + difficulty - 4`, the game divides the gold per crew member by `x² / 4`. The mood is best when `x` is 0, so the trainer writes `4 - difficulty`. Gold still matters: a crew with too little gold per person stays unhappy.
 

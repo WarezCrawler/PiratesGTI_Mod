@@ -40,6 +40,8 @@ A timer calls `MainForm.UpdateGame` every 100 ms. Each call does these steps:
 4. Repeat the action of each checked `Hold` box.
 5. Show the current game values in the window.
 
+When the window opens, `MainForm.OnLoad` reads the tag of the latest GitHub release once. If that version is higher than `Version` in the project file, the lower right corner shows "Update available". Each release therefore needs a tag such as `v0.2.0` that matches `Version`. If the check fails, the trainer shows nothing.
+
 `MainForm.cs` has a helper for each type of control:
 
 | Helper | Use |

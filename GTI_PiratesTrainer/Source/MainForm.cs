@@ -1,5 +1,6 @@
 using System.Media;
 using System.Runtime.InteropServices;
+using System.Text.Json;
 
 sealed class MainForm : Form
 {
@@ -90,6 +91,25 @@ sealed class MainForm : Form
         timer.Tick += (_, _) => UpdateGame();
         timer.Start();
         UpdateGame();
+    }
+
+    protected override async void OnLoad(EventArgs e)
+    {
+        base.OnLoad(e);
+        try
+        {
+            using var client = new HttpClient();
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("GTI_PiratesTrainer"); // GitHub refuses requests without one
+            using var release = JsonDocument.Parse(
+                await client.GetStringAsync("https://api.github.com/repos/WarezCrawler/PiratesGTI_Mod/releases/latest"));
+            string tag = release.RootElement.GetProperty("tag_name").GetString()!;
+            if (Version.Parse(tag.TrimStart('v')) > typeof(MainForm).Assembly.GetName().Version)
+                status.Controls.Add(new Label { Text = $"Update available: {tag}", AutoSize = true, Dock = DockStyle.Right });
+        }
+        catch (Exception)
+        {
+            // The trainer also works without internet, so do not show an error.
+        }
     }
 
     // ---- Pages ----
